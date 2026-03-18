@@ -1,56 +1,45 @@
-
-let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
-
-function save() {
-    localStorage.setItem('myContacts', JSON.stringify(contacts));
-}
-
-export function updateCategory(id, newCategory) {
-    const contact = contacts.find(c => c.id === id); 
-    if (contact) {
-        contact.category = newCategory;
-        save(); 
-    }
-}
-
-export function addContact(name, phone) {
-    const newContact = {
-        id: nextId++, 
-        name: name,
-        phone: phone
-    };
-    contacts.push(newContact);
-}
-
-
 export function render() {
+
+    const contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+
     return contacts.map(contact => {
         const div = document.createElement('div');
         div.style.marginBottom = "10px";
 
+        const link = document.createElement('a');
+        link.href = `contact-details.html?id=${contact.id}`;
+        link.textContent = `${contact.name} - ${contact.phone} `;
+        link.style.textDecoration = "none";
+        link.style.color = "inherit";
 
         const select = document.createElement('select');
-  select.innerHTML = `
-    <option value="">בחר קטגוריה</option>
-    <option value="🏠">🏠 משפחה</option>
-    <option value="❤️">❤️ חברים</option>
-    <option value="💼">💼 עבודה</option>
-`;
-
+        select.innerHTML = `
+            <option value="">בחר קטגוריה</option>
+            <option value="🏠">🏠 משפחה</option>
+            <option value="❤️">❤️ חברים</option>
+            <option value="💼">💼 עבודה</option>
+        `;
 
         if (contact.category) {
             select.value = contact.category;
         }
 
-
         select.addEventListener('change', () => {
-            contact.category = select.value; 
-            console.log("Updated Array:", contacts); 
+            updateCategory(contact.id, select.value);
         });
 
-        div.textContent = `${contact.name} - ${contact.phone} `;
+        div.appendChild(link);
         div.appendChild(select);
         
         return div;
     });
+}
+
+function updateCategory(id, category) {
+    let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+    const index = contacts.findIndex(c => c.id === id);
+    if (index !== -1) {
+        contacts[index].category = category;
+        localStorage.setItem('contacts', JSON.stringify(contacts));
+    }
 }
