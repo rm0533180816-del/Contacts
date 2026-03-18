@@ -1,7 +1,17 @@
 
-let contacts = [];
-let nextId = 1;
+let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
 
+function save() {
+    localStorage.setItem('myContacts', JSON.stringify(contacts));
+}
+
+export function updateCategory(id, newCategory) {
+    const contact = contacts.find(c => c.id === id); 
+    if (contact) {
+        contact.category = newCategory;
+        save(); 
+    }
+}
 
 export function addContact(name, phone) {
     const newContact = {
@@ -20,12 +30,12 @@ export function render() {
 
 
         const select = document.createElement('select');
-        select.innerHTML = `
-            <option value="">בחר קטגוריה</option>
-            <option value="🏠">משפחה</option>
-            <option value="❤️">חברים</option>
-            <option value="💼">עבודה</option>
-        `;
+  select.innerHTML = `
+    <option value="">בחר קטגוריה</option>
+    <option value="🏠">🏠 משפחה</option>
+    <option value="❤️">❤️ חברים</option>
+    <option value="💼">💼 עבודה</option>
+`;
 
 
         if (contact.category) {
