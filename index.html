@@ -1,24 +1,60 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>ניהול אנשי קשר</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        form {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 20px;
+        }
+
+        input {
+            margin-left: 10px;
+        }
+
+        #contacts div {
+            background: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+    </style>
 </head>
-<script type="module" src="script.js"></script>
+
 <body>
-   <h1>אנשי קשר</h1>
-<form id="contactForm"> 
-    <label for="username">שם:</label>
-    <input type="text" id="username" required>
-    
-    <label for="userphone">טלפון:</label>
-    <input type="text" id="userphone" required>
-    
-    <button type="submit">הוסף</button> 
-</form>
+    <h1>אנשי קשר</h1>
+    <form id="contactForm">
+        <label for="username">שם:</label>
+        <input type="text" id="username" required>
 
-<div id="contacts"></div>
+        <label for="userphone">טלפון:</label>
+        <input type="text" id="userphone" required>
 
+        <button type="submit">הוסף</button>
+    </form>
+
+    <div id="contacts"></div>
+    <div id="adminButtons" style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px;">
+        <button id="btnPrint">הדפסה 🖨️</button>
+        <button id="btnClearAll">מחיקת כל אנשי הקשר 🗑️</button>
+        <button id="btnCloseSite">סגירת האתר ❌</button>
+    </div>
+
+    <div id="contacts"></div>
+
+    <script type="module" src="script.js"></script>
 </body>
+
 </html>
